@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Warehouse API",
+    "_postman_id": "be3f7a7c-06b2-4a9c-88ad-b4c5a123abc0",
+    "description": "Postman collection for Warehouse API test project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Zones",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/zones",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["zones"]
+        }
+      }
+    },
+    {
+      "name": "Create Zone",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A1\",\n  \"capacity\": 5,\n  \"type\": \"cold\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/zones",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["zones"]
+        }
+      }
+    },
+    {
+      "name": "Get Containers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/containers",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["containers"]
+        }
+      }
+    },
+    {
+      "name": "Create Container",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"number\": \"CNT-001\",\n  \"type\": \"20ft\",\n  \"zoneId\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/containers",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["containers"]
+        }
+      }
+    },
+    {
+      "name": "Update Container Status",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"shipped\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/containers/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["containers", "1"]
+        }
+      }
+    },
+    {
+      "name": "Assign Container to Zone",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"containerId\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/zones/2/assign",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["zones", "2", "assign"]
+        }
+      }
+    }
+  ]
+}
